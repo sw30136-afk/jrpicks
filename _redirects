@@ -1,0 +1,2 @@
+/d/:date/video/*  /video/:splat  200
+/d/:date/audio/*  /audio/:splat  200

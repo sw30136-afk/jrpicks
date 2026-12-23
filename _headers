@@ -1,0 +1,11 @@
+/index.html
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: no-store
+/
+  Cache-Control: no-cache
+/search/*
+  Cache-Control: no-cache
+
+/v2/*
+  Cache-Control: no-cache

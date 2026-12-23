@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030504"><meta name="color-scheme" content="dark">
+<title>JrPickz</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#030504;color:#e8f1ec;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;text-align:center}
+.box{padding:24px}.brand{font-weight:800;letter-spacing:.18em;color:#36d68c;text-transform:uppercase}
+a{color:#36d68c;display:inline-block;margin:14px 6px 0;padding:9px 16px;border:1px solid rgba(54,214,140,.35);border-radius:8px;text-decoration:none;font-weight:650}
+p{color:#8da398;margin:8px 0 0}
+</style></head><body>
+<div class="box"><div class="brand">JrPickz</div><p id="msg">Opening today's board&hellip;</p>
+<a id="go" href="#">Open today's board</a> <a id="alt" href="#tomorrow">Tomorrow</a></div>
+<script>
+(function(){
+var TZ="America/New_York";
+function etToday(){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});return o.year+o.month+o.day}
+function addDays(s,n){var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)+n));return d.getUTCFullYear()+("0"+(d.getUTCMonth()+1)).slice(-2)+("0"+d.getUTCDate()).slice(-2)}
+var today=etToday(),tom=addDays(today,1),wantTom=location.hash==="#tomorrow",want=wantTom?tom:today;
+fetch("manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return {dates:[]}}).then(function(m){
+ var have=m.dates||[], a=document.getElementById("go"), msg=document.getElementById("msg"), alt=document.getElementById("alt");
+ if(have.indexOf(want)>=0){a.href="d/"+want+"/";a.textContent=wantTom?"Open tomorrow's board":"Open today's board";location.replace("d/"+want+"/");return}
+ if(wantTom){
+  msg.textContent="Tomorrow's board posts soon.";
+  if(have.indexOf(today)>=0){a.href="d/"+today+"/";a.textContent="Back to today's board";alt.style.display="none"}else{a.style.display="none";alt.style.display="none"}
+  return;
+ }
+ var last=have.filter(function(x){return x<=today}).sort().pop();
+ msg.textContent="Today's board isn't posted yet.";
+ if(last){a.href="d/"+last+"/";a.textContent="View latest posted board"}else{a.style.display="none"}
+ if(have.indexOf(tom)>=0){alt.href="d/"+tom+"/"}else{alt.style.display="none"}
+});
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=d/"></noscript>
+</body></html>
