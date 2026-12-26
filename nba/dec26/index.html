@@ -169,7 +169,7 @@ function fitsOdds(q){
 }
 function verified(q){return D.logs[q.pid]?.vs?.length>=Number(minMeetings)}
 function inBoard(q,lotto=false){
- return verified(q)&&(!Number(hitFloor)||rateOf(q,sample)>=Number(hitFloor))&&(lotto||fitsOdds(q))&&(showPass==="show"||q.rating.call!=="PASS")
+ return matchesSide(q)&&verified(q)&&(!Number(hitFloor)||rateOf(q,sample)>=Number(hitFloor))&&(lotto||fitsOdds(q))&&(showPass==="show"||q.rating.call!=="PASS")
 }
 function compareProps(a,b){
  const byRating=b.rating.score-a.rating.score||b.rating.edge-a.rating.edge;
@@ -239,7 +239,7 @@ function roster(){
 let selected;
 function openProfile(x){selected=x;hide();view="profile";render();window.scrollTo(0,0)}
 function profile(){
- const x=selected,l=D.logs[x.logKey],rows=D.quotes.filter(q=>q.pid===x.pid&&l?.vs.length),extras=D.extra.filter(q=>q.pid===x.pid);
+ const x=selected,l=D.logs[x.logKey],rows=D.quotes.filter(q=>q.pid===x.pid&&matchesSide(q)&&l?.vs.length),extras=D.extra.filter(q=>q.pid===x.pid);
  return buttons("← All projections",'data-view="roster"')+title(x.n,x.t+" · "+x.pos+" vs "+x.o+" · "+D.games[x.g].time+" · "+(x.status||"No injury tag"))+muse(x.n)+
  (l?'<h2>'+(x.status==="Out"?"Out · history only":fmt(l.pm)+" projected minutes")+'</h2><p>Based on '+l.ssn.length+' games this season. L5 and L10 are per-game averages. DvP shows opponent allowance at this position.</p>'+
  table(["Market","Projection","L5","L10",...(l.vs.length?["Vs "+x.o+" · "+l.vs.length+" games"]:[]),"DvP","Rank"],markets.map(s=>{const m=l.models[s],avg=a=>fmt(mean(a.map(g=>gameStat(g,s))));return cells([unit[s],x.status==="Out"?"Out":fmt(m.mu),avg(l.ssn.slice(0,5)),avg(l.ssn.slice(0,10)),...(l.vs.length?[avg(l.vs)]:[]),fmt(m.dv.pg),m.dv.pg_rk?"#"+m.dv.pg_rk:"No sample"])}).join("")):'<p>No minutes recorded this season. Projection unavailable.</p>')+
@@ -270,7 +270,7 @@ function referenceTable(players,stat,side){
 function references(){
  const a=D.roster.filter(x=>D.references[x.id]&&D.logs[x.logKey]?.vs?.length>=Number(minMeetings)&&x.status!=="Out"&&(game==="any"||game===x.g)&&(market==="any"||market in D.references[x.id].lines)&&norm(x.n+" "+x.g).includes(norm(query)));
  return title("Unpriced lines",a.length+" players · Hashmark thresholds from December 26. No verified book price or pick rating. Choose a side to see historical hits.")+
- '<div class="filters">'+select("game","Matchup",[["any","All matchups"],...games.map(g=>[g,gameText(g)])],game)+select("market","Prop",[["any","All props"],...markets.map(s=>[s,unit[s]])],market)+historyControls()+select("refSide","Side",[["over","Over"],["under","Under"]],refSide)+'</div>'+ (a.length?referenceTable(a,market,refSide):"<p>No matches for these filters.</p>")
+ '<div class="filters">'+select("game","Matchup",[["any","All matchups"],...games.map(g=>[g,gameText(g)])],game)+select("market","Prop",[["any","All props"],...markets.map(s=>[s,unit[s]])],market)+historyControls()+'</div>'+ (a.length?(direction==="any"?["over","under"]:[direction]).map(d=>"<h2>"+d.toUpperCase()+"</h2>"+referenceTable(a,market,d)).join(""):"<p>No matches for these filters.</p>")
 }
 
 
@@ -321,7 +321,10 @@ const byPlayer=new Map();
 for (const q of D.quotes){const id=q.pid+"|"+q.g;if(!byPlayer.has(id))byPlayer.set(id,[]);byPlayer.get(id).push(q);}
 const marketOrder={PTS:0,REB:1,AST:2,"3PM":3,PRA:4};
 function initial(list){const candidates=list.filter(x=>x.main);return (candidates.length?candidates:list).slice().sort((a,b)=>(marketOrder[a.s]??99)-(marketOrder[b.s]??99)||(a.side==="over"?0:1)-(b.side==="over"?0:1))[0];}
-let refSide="over",active=D.quotes.filter(q=>inBoard(q)).sort((a,b)=>b.rating.score-a.rating.score)[0]||D.quotes.find(verified),team="any";
+let direction="any";
+const matchesSide=q=>direction==="any"||q.side===direction;
+function sideBar(){return '<div role="group" aria-label="Prop side" style="display:flex;gap:6px;margin:10px 0">'+["any","over","under"].map((v,i)=>'<button type="button" data-direction="'+v+'" aria-pressed="'+(direction===v)+'" style="flex:1;min-height:44px;border-radius:10px;'+(direction===v?'background:#75f3c0;color:#091624;':'background:#142336;color:white;')+'">'+["All","Overs","Unders"][i]+'</button>').join("")+'</div>'}
+let active=D.quotes.filter(q=>inBoard(q)).sort((a,b)=>b.rating.score-a.rating.score)[0]||D.quotes.find(verified),team="any";
 let priorView="slate",savedScroll=0;let view="slate", pg=0, game="any", market="any", book="any", minPrice=150, evidenceOnly=false, grokOnly=false, threshold="any", sort="evidence", query="", lab=active.l, labSide=active.side, opts=[], idx=-1;
 const bestQuote=Array.from(best.values()), listSize=22, apt=()=>projs.get(key(active));
 const buttons=(t,data)=>'<button '+data+'>'+esc(t)+'</button>';
@@ -372,7 +375,7 @@ function player(){
  const r=confirmed?valueOf(confirmed,p):null;
  const peer=[...new Set(byPlayer.get(q.pid+"|"+q.g).map(x=>x.s))].sort((a,b)=>(marketOrder[a]??99)-(marketOrder[b]??99));
  const alternatives=groups.get(key(q)).filter(x=>x.main);
- const distinct=groups.get(key(q)).slice().sort((a,b)=>a.l-b.l||a.side.localeCompare(b.side)||b.price-a.price);
+ const distinct=groups.get(key(q)).filter(matchesSide).sort((a,b)=>a.l-b.l||a.side.localeCompare(b.side)||b.price-a.price);
  const sf=formText(p);
  const dfs=p.factors.map(z=>unit[z.stat]+" allowed "+z.info.allowed.toFixed(1)+" (#"+z.info.rank+"/30)").join(" · ");
  return buttons("← Back to picks",'id="returnPicks"')+'<article class="pane"><div class="card-head"><div><div class="eyebrow">'+esc(gameText(q.g))+' · '+esc(D.games[q.g]?.time)+'</div><h1>'+esc(q.n)+" · "+p.log.pos+'</h1><div class="warning">'+esc(p.log.status)+'</div><div class="actions">'+peer.map(s=>buttons(unit[s]||s,'data-pmarket="'+esc(s)+'" aria-pressed="'+(q.s===s)+'"')).join("")+'</div></div><div class="projection"><div class="eyebrow">MATCHUP ESTIMATE</div><b>'+fmt(p.mu)+'</b><span>'+esc(unit[q.s]||q.s)+'</span></div></div>'+
@@ -410,22 +413,22 @@ function playerBoard(lotto){
 }
 function threeBoard(){
  // Odds ladder is for actual over prices at whole makes thresholds, never hypothetical rows.
- const scope=D.quotes.filter(x=>inBoard(x)&&x.s==="3PM"&&x.side==="over"&&x.l>=.5&&x.l<=6.5&&x.l%1===.5&&
+ const scope=D.quotes.filter(x=>inBoard(x)&&x.s==="3PM"&&x.l>=.5&&x.l<=6.5&&x.l%1===.5&&
   (game==="any"||x.g===game)&&(book==="any"||x.b===book)&&(threshold==="any"||x.l===Number(threshold)-.5));
  const grouped=new Map();for(const q of scope){const k=key(q),a=grouped.get(k)||[];a.push(q);grouped.set(k,a);}
  const lines=[...grouped.values()].map(x=>{const q=initial(x),p=projs.get(key(q));return {q,p,quotes:x};})
   .sort((a,b)=>b.p.mu-a.p.mu||a.q.n.localeCompare(b.q.n)).map((x,i)=>({...x,rank:i+1}))
   .filter(x=>!norm(query)||norm(x.q.n+" "+x.q.t+" "+x.q.o+" "+x.q.g).includes(alias[norm(query)]||norm(query)));
- return title("Ranked 3PM Ladder","Only posted over prices are shown. Choose a 1+ to 7+ threshold to see which players have a published price for it.")+
+ return title("Ranked 3PM Ladder","Posted prices only. Each row shows the side and exact line.")+
   '<div class="filters">'+select("game","Matchup",[["any","All matchups"],...games.map(x=>[x,gameText(x)])],game)+
   select("book","Book",[["any","All books"],...[...new Set(D.quotes.filter(x=>x.s==="3PM").map(x=>x.b))].sort().map(x=>[x,x])],book)+
-  priceControls()+hitControls()+historyControls()+playControls()+select("threshold","Makes",[["any","All priced thresholds"],...Array.from({length:7},(_,i)=>[i+1,(i+1)+"+ made threes"])],threshold)+'</div>'+
+  priceControls()+hitControls()+historyControls()+playControls()+select("threshold","Makes",[["any","All priced thresholds"],...Array.from({length:7},(_,i)=>[i+1,(i+.5)+" threes"])],threshold)+'</div>'+
   paginate(lines,ls=>ls.length?ls.map(({q,p,quotes,rank})=>'<section class="pane"><div class="card-head"><div><div class="eyebrow">#'+rank+' · '+esc(gameText(q.g))+'</div><h2>'+buttons(q.n,'class="link" data-quote="'+qid.get(q)+'"')+'</h2><p class="note">'+esc(p.conf)+(p.factors.length?" · "+esc(q.o+" allows "+p.factors[0].info.allowed+" per game · rank #"+p.factors[0].info.rank):"")+'</p></div><div class="projection"><b>'+fmt(p.mu)+'</b><span>Projected 3PM</span></div></div>'+
-    table(["MADE","VERSUS OPPONENT","L5","L10","HOME","AWAY","MODEL*","POSTED OVER","BOOK","AS OF"],[...new Set(quotes.map(x=>x.l))].sort((a,b)=>a-b).map(rung=>{
-      const actual=quotes.filter(x=>x.l===rung).sort((a,b)=>b.price-a.price)[0];
-      return '<tr><td>'+buttons(Math.ceil(rung)+"+",'class="link" data-quote="'+qid.get(actual)+'"')+'</td>'+
-        versus(actual)+["l5","l10","home","away"].map(k=>'<td>'+esc(hitTxt(getHits(q,k,rung,"over")))+'</td>').join("")+
-        '<td>'+esc(pct(modelSide(p,rung,"over").p))+'</td><td class="quoted-price">'+esc(odds(actual.price))+'</td><td>'+esc(actual.b)+'</td><td>'+ref(actual.source,actual.asof)+'</td></tr>';
+    table(["MADE","VERSUS OPPONENT","L5","L10","HOME","AWAY","MODEL*","PRICE","BOOK","AS OF"],[...new Set(quotes.map(x=>x.l))].sort((a,b)=>a-b).flatMap(rung=>["over","under"].map(side=>({rung,side}))).map(({rung,side})=>{
+      const actual=quotes.filter(x=>x.l===rung&&x.side===side).sort((a,b)=>b.price-a.price)[0];
+      if(!actual)return "";return '<tr><td>'+buttons(side.toUpperCase()+" "+rung,'class="link" data-quote="'+qid.get(actual)+'"')+'</td>'+
+        versus(actual)+["l5","l10","home","away"].map(k=>'<td>'+esc(hitTxt(getHits(q,k,rung,side)))+'</td>').join("")+
+        '<td>'+esc(pct(modelSide(p,rung,side).p))+'</td><td class="quoted-price">'+esc(odds(actual.price))+'</td><td>'+esc(actual.b)+'</td><td>'+ref(actual.source,actual.asof)+'</td></tr>';
     }).join(""))+'</section>').join(""):'<div class="pane"><h2>No posted prices in this snapshot</h2><p>Change the makes, matchup, or book filter. To test an unquoted threshold, open the player card and use Line Lab.</p></div>')+
     '<p class="note">* The 3PM simulation uses a negative binomial distribution. No independent calibration test has been completed. An unrecorded game split is not a missing price.</p>';
 }
@@ -435,7 +438,7 @@ function threeBoard(){
 
 function render(){
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.view===view?"page":"false"));
- $("#app").innerHTML=({slate,references,profile,roster,special,player,board:()=>playerBoard(false),threes:threeBoard,lotto:()=>playerBoard(true),sources}[view])();
+ $("#app").innerHTML=(["slate","board","lotto","threes","references","profile","player"].includes(view)?sideBar():"")+({slate,references,profile,roster,special,player,board:()=>playerBoard(false),threes:threeBoard,lotto:()=>playerBoard(true),sources}[view])();
 }
 function hide(){const s=$("#suggest");s.hidden=true;$("#query").setAttribute("aria-expanded","false");$("#query").removeAttribute("aria-activedescendant");}
 function suggestions(){
@@ -456,6 +459,7 @@ document.addEventListener("click",e=>{
  if(b.id==="returnPicks"){view=priorView;render();window.scrollTo(0,savedScroll);return}if(b.dataset.history!==undefined){pick(D.quotes[Number(b.dataset.history)]);$("#meetings")?.scrollIntoView({block:"start"});return;}
  if(b.dataset.profile)return openProfile(D.roster.find(x=>x.id===b.dataset.profile));
  if(b.dataset.result!==undefined){pick(initial(opts[Number(b.dataset.result)]||[]));return;}
+ if(b.dataset.direction){direction=b.dataset.direction;pg=0;render();document.querySelector('[data-direction="'+direction+'"]').focus({preventScroll:true});return;}
  if(b.dataset.quote!==undefined){pick(D.quotes[Number(b.dataset.quote)]);return;}
  if(b.dataset.pmarket){pick(initial(byPlayer.get(active.pid+"|"+active.g).filter(x=>x.s===b.dataset.pmarket)));return;}
  if(b.dataset.unpriced){view="references";query=$("#query").value="";market="any";render();window.scrollTo(0,0);return;}
@@ -466,7 +470,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
  const a=e.target.id,v=e.target.value;
- if(a==="sample")sample=v;else if(a==="hitFloor")hitFloor=v;else if(a==="priceBand")priceBand=v;else if(a==="minMeetings")minMeetings=v;else if(a==="showPass")showPass=v;else if(a==="refSide")refSide=v;else if(a==="team")team=v;else if(a==="labside")labSide=v;
+ if(a==="sample")sample=v;else if(a==="hitFloor")hitFloor=v;else if(a==="priceBand")priceBand=v;else if(a==="minMeetings")minMeetings=v;else if(a==="showPass")showPass=v;else if(a==="team")team=v;else if(a==="labside")labSide=v;
  else if(a==="game")game=v;
  else if(a==="market")market=v;
  else if(a==="book")book=v;
