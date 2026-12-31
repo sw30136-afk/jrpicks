@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "starting_bankroll": 1000.0,
+ "stake": 30.0,
+ "top_n": 10,
+ "rules": "Daily: top 10 graded legs (deduped by player+stat, games not started), $30 singles, odds locked near 1:00 PM ET. Settled from final ESPN box scores. DNP/void = push (stake returned).",
+ "days": {},
+ "history": [],
+ "updated": "2026-12-23 1:02 PM ET",
+ "auto_summary": {
+  "start": 1000.0,
+  "pnl": 0.0,
+  "record": "0-0-0",
+  "w": 0,
+  "l": 0,
+  "p": 0,
+  "pending_stake": 0.0,
+  "settled_stake": 0.0,
+  "roi_pct": 0.0,
+  "balance_auto_only": 1000.0,
+  "n_bets": 0,
+  "n_days": 0
+ },
+ "auto_curve": [
+  {
+   "label": "Start",
+   "balance": 1000.0
+  }
+ ]
+}

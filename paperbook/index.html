@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030504">
+<meta name="color-scheme" content="dark">
+<title>JR Picks · Paper Book</title>
+<style>
+:root{--bg:#030504;--card:#0a100d;--card2:#0e1712;--line:rgba(54,214,140,.22);--g:#36d68c;--txt:#e8f1ec;--mu:#8da398;--red:#ff6b6b;--gold:#e8b33d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--g)}
+header.top{position:sticky;top:0;z-index:50;background:rgba(3,5,4,.95);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top .brand{font-weight:800;letter-spacing:.5px}
+header.top .brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:6px}
+header.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:9px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn.pri{background:var(--g);color:#03110a;border-color:var(--g)}
+.btn.sm{padding:4px 8px;font-size:12px;border-radius:7px}
+.btn.won{border-color:var(--g);color:var(--g)}.btn.lost{border-color:var(--red);color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{color:var(--mu);font-size:12.5px;margin-bottom:12px}
+h2{font-size:16px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .tag{font-size:11px;color:var(--mu);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kpi .k{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:22px;font-weight:800;margin-top:3px}
+.kpi .s{color:var(--mu);font-size:12px;margin-top:2px}
+.kpi.big{border-color:var(--g);background:linear-gradient(180deg,rgba(54,214,140,.10),var(--card))}
+.pos{color:var(--g)}.neg{color:var(--red)}.pend{color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:11.5px;text-transform:uppercase;background:var(--card2)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.pill.won{color:var(--g);border-color:var(--g)}.pill.lost{color:var(--red);border-color:var(--red)}.pill.push{color:var(--mu)}.pill.pending{color:var(--gold);border-color:var(--gold)}
+.form{display:grid;grid-template-columns:2fr 1.4fr .8fr .8fr 1.4fr auto;gap:8px;align-items:end}
+.form label{display:block;color:var(--mu);font-size:11.5px;margin-bottom:3px}
+input,select{width:100%;background:#000;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 9px;font:14px inherit}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.msg{font-size:12.5px;color:var(--g);min-height:16px}
+.msg.err{color:var(--red)}
+canvas{width:100%;height:220px;display:block}
+.empty{color:var(--mu);padding:14px;text-align:center}
+footer{color:var(--mu);font-size:12px;text-align:center;margin:26px 0 10px}
+@media (max-width:820px){.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i></i>JRPICKZ · Paper Book</div>
+  <nav>
+    <a class="btn" href="../">← JR Picks</a>
+    <a class="btn" id="lnkToday" href="../d/20261223/">Today's board</a>
+  </nav>
+</header>
+<main>
+  <h1>Paper Book</h1>
+  <div class="sub">Starts at $1,000.00 · Auto book: top 10 graded legs every day, $30 singles, odds locked near 1:00 PM ET · Your manual bets share the same balance · Built 2026-12-23 1:02 PM ET</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Bankroll <span class="tag">balance after each settled bet (auto + manual)</span></h2>
+  <div class="panel"><canvas id="chart" height="220"></canvas></div>
+
+  <h2 id="hToday">Today's Locked Auto Singles <span class="tag" id="lockInfo"></span></h2>
+  <div class="tblwrap"><table id="todayTbl"><thead><tr><th>#</th><th>Player</th><th>Pick</th><th>Odds</th><th>Book</th><th>Grade</th><th>Game</th><th>Stake</th><th>To win</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>Add a Manual Paper Bet</h2>
+  <div class="panel">
+    <div class="form" style="margin-bottom:8px">
+      <div class="wide" style="grid-column:1/-2"><label for="qp">Quick-pick from the board (fills pick, odds, game)</label><select id="qp"><option value="">— choose a graded leg —</option></select></div>
+    </div>
+    <form class="form" id="mform">
+      <div class="wide"><label for="mPick">Pick / Player &amp; Prop</label><input id="mPick" placeholder="e.g. Tre Jones OVER 19.5 PRA" required></div>
+      <div><label for="mGame">Game / Note (optional)</label><input id="mGame" placeholder="CHI @ MIA 7:30 PM"></div>
+      <div><label for="mOdds">American odds</label><input id="mOdds" placeholder="-115 or +130" required inputmode="numeric"></div>
+      <div><label for="mStake">Stake $</label><input id="mStake" value="30" inputmode="decimal" required></div>
+      <div><label for="mDate">Date</label><input id="mDate" type="date"></div>
+      <div><button class="btn pri" type="submit">+ Add bet</button></div>
+    </form>
+    <div class="msg" id="mmsg"></div>
+    <div class="tools">
+      <button class="btn sm" id="expBtn" type="button">⬇ Export manual bets (JSON)</button>
+      <button class="btn sm" id="impBtn" type="button">⬆ Import manual bets (JSON)</button>
+      <input type="file" id="impFile" accept="application/json,.json" style="display:none">
+      <span class="tag" style="color:var(--mu);font-size:12px;align-self:center">Manual bets are saved in this browser. Export a backup before switching devices, then Import it there.</span>
+    </div>
+  </div>
+
+  <h2>Manual Bets <span class="tag" id="manCount"></span></h2>
+  <div class="tblwrap"><table id="manTbl"><thead><tr><th>Date</th><th>Pick</th><th>Game / Note</th><th>Odds</th><th>Stake</th><th>Status</th><th>P&amp;L</th><th>Settle</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>Full Daily Auto History <span class="tag">every locked day, newest first</span></h2>
+  <div class="tblwrap"><table id="histTbl"><thead><tr><th>Date</th><th>Locked at</th><th>#</th><th>Player</th><th>Pick</th><th>Odds</th><th>Grade</th><th>Stake</th><th>Actual</th><th>Result</th><th>P&amp;L</th><th>Day P&amp;L</th></tr></thead><tbody></tbody></table></div>
+
+  <footer>21+ only. Paper money only — no real wagers. Results come from final NBA box scores (ESPN); odds are the board prices at lock time.</footer>
+</main>
+<script id="ledgerData" type="application/json">{"version": 1, "starting_bankroll": 1000.0, "stake": 30.0, "top_n": 10, "rules": "Daily: top 10 graded legs (deduped by player+stat, games not started), $30 singles, odds locked near 1:00 PM ET. Settled from final ESPN box scores. DNP/void = push (stake returned).", "days": {}, "history": [], "updated": "2026-12-23 1:02 PM ET", "auto_summary": {"start": 1000.0, "pnl": 0.0, "record": "0-0-0", "w": 0, "l": 0, "p": 0, "pending_stake": 0.0, "settled_stake": 0.0, "roi_pct": 0.0, "balance_auto_only": 1000.0, "n_bets": 0, "n_days": 0}, "auto_curve": [{"label": "Start", "balance": 1000.0}]}</script>
+<script>
+(function(){
+"use strict";
+var TODAY="20261223";
+var KEY="jrpicks_paperbook_manual_v1";
+var LEDGER=JSON.parse(document.getElementById("ledgerData").textContent||"{}");
+var START=Number(LEDGER.starting_bankroll||1000);
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function money(x){x=Number(x)||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function signed(x){x=Number(x)||0;return (x>0?"+":x<0?"-":"")+"$"+Math.abs(x).toFixed(2)}
+function r2(x){return Math.round((Number(x)+Number.EPSILON)*100)/100}
+function oddsTxt(o){o=Number(o);return (o>0?"+":"")+o}
+function profit(stake,odds){odds=Number(odds);stake=Number(stake);return r2(odds>0?stake*odds/100:stake*100/Math.abs(odds))}
+function cls(x){return x>0?"pos":x<0?"neg":""}
+function dstr(d){return d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8)}
+
+// live ledger refresh (newer than the embedded copy if published later)
+fetch("ledger.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.days){LEDGER=j;render()}}).catch(function(){});
+
+function loadManual(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveManual(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){msg("Could not save to this browser's storage.",true)}}
+var MANUAL=loadManual();
+
+function autoBets(){var out=[];Object.keys(LEDGER.days||{}).sort().forEach(function(d){(LEDGER.days[d].bets||[]).forEach(function(b){out.push(b)})});return out}
+function manualPnl(m){if(m.status==="won")return profit(m.stake,m.odds);if(m.status==="lost")return -Number(m.stake);if(m.status==="push")return 0;return null}
+
+function compute(){
+  var A=autoBets(), s={aw:0,al:0,ap:0,apnl:0,apend:0,asettled:0,mw:0,ml:0,mp:0,mpnl:0,mpend:0,msettled:0};
+  A.forEach(function(b){if(b.status==="pending"){s.apend+=b.stake}else{s.asettled+=b.stake;s.apnl+=Number(b.pnl)||0;if(b.status==="won")s.aw++;else if(b.status==="lost")s.al++;else s.ap++}});
+  MANUAL.forEach(function(m){var p=manualPnl(m);if(p===null){s.mpend+=Number(m.stake)}else{s.msettled+=Number(m.stake);s.mpnl+=p;if(m.status==="won")s.mw++;else if(m.status==="lost")s.ml++;else s.mp++}});
+  s.balance=r2(START+s.apnl-s.apend+s.mpnl-s.mpend);
+  s.equity=r2(START+s.apnl+s.mpnl);
+  s.pending=r2(s.apend+s.mpend);
+  var st=s.asettled+s.msettled; s.roi=st?r2(100*(s.apnl+s.mpnl)/st):0; s.settledStake=st;
+  return s;
+}
+
+function renderKpis(){
+  var s=compute();
+  var cards=[
+    ["Unified Balance",money(s.balance),"available cash · equity incl. pending "+money(s.equity),"big "+cls(s.equity-START)],
+    ["Starting Bankroll",money(START),"paper money",""],
+    ["Auto Book P&L",signed(s.apnl),"Record "+s.aw+"-"+s.al+"-"+s.ap+" (W-L-P)",cls(s.apnl)],
+    ["Manual Book P&L",signed(s.mpnl),"Record "+s.mw+"-"+s.ml+"-"+s.mp+" (W-L-P)",cls(s.mpnl)],
+    ["Pending Stake at Risk",money(s.pending),"auto "+money(s.apend)+" · manual "+money(s.mpend),"pend"],
+    ["Total ROI",(s.roi>0?"+":"")+s.roi.toFixed(1)+"%","on "+money(s.settledStake)+" settled stakes",cls(s.roi)]
+  ];
+  $("kpis").innerHTML=cards.map(function(c){return '<div class="kpi '+c[3]+'"><div class="k">'+c[0]+'</div><div class="v num '+c[3]+'">'+c[1]+'</div><div class="s">'+esc(c[2])+'</div></div>'}).join("");
+}
+
+function resPill(st){st=st||"pending";return '<span class="pill '+esc(st)+'">'+esc(st.toUpperCase())+'</span>'}
+
+function renderToday(){
+  var days=Object.keys(LEDGER.days||{}).sort();
+  var d=(LEDGER.days||{})[TODAY]?TODAY:days[days.length-1];
+  var tb=$("todayTbl").querySelector("tbody");
+  if(!d){$("lockInfo").textContent="";tb.innerHTML='<tr><td colspan="11" class="empty">No auto singles locked yet. The 1:00 PM ET lock will place 10 × $30.</td></tr>';return}
+  var D=LEDGER.days[d];
+  $("hToday").firstChild.nodeValue=(d===TODAY?"Today's":"Latest")+" Locked Auto Singles ";
+  $("lockInfo").textContent=dstr(d)+" · locked "+(D.locked_at||"?")+" · board from "+(D.board_generated||"?")+" · "+D.bets.length+" × "+money(D.stake_each||30);
+  tb.innerHTML=D.bets.map(function(b){return '<tr><td class="num">'+b.rank+'</td><td>'+esc(b.player)+' <span style="color:var(--mu)">'+esc(b.team)+'</span></td><td>'+esc(b.side)+' '+esc(b.line)+' '+esc(b.stat)+'</td><td class="num">'+oddsTxt(b.odds)+'</td><td>'+esc(b.book)+'</td><td class="num">'+esc(b.grade10)+'/10 '+esc(b.v12_let||"")+'</td><td>'+esc(b.matchup)+' · '+esc(b.game_time)+'</td><td class="num">'+money(b.stake)+'</td><td class="num">'+money(b.to_win)+'</td><td>'+resPill(b.status)+(b.actual!=null?' <span class="num" style="color:var(--mu)">('+esc(b.actual)+')</span>':"")+'</td><td class="num '+cls(b.pnl)+'">'+(b.pnl==null?"—":signed(b.pnl))+'</td></tr>'}).join("");
+}
+
+function renderManual(){
+  var tb=$("manTbl").querySelector("tbody");
+  $("manCount").textContent=MANUAL.length+" bet"+(MANUAL.length===1?"":"s");
+  if(!MANUAL.length){tb.innerHTML='<tr><td colspan="8" class="empty">No manual bets yet. Add one above.</td></tr>';return}
+  var list=MANUAL.slice().sort(function(a,b){return (b.created||0)-(a.created||0)});
+  tb.innerHTML=list.map(function(m){var p=manualPnl(m);var id=esc(m.id);
+    return '<tr><td>'+esc(m.date)+'</td><td>'+esc(m.pick)+'</td><td>'+esc(m.note||"")+'</td><td class="num">'+oddsTxt(m.odds)+'</td><td class="num">'+money(m.stake)+'</td><td>'+resPill(m.status)+'</td><td class="num '+cls(p)+'">'+(p===null?"—":signed(p))+'</td><td>'
+    +'<button class="btn sm won" data-act="won" data-id="'+id+'">Won</button> <button class="btn sm lost" data-act="lost" data-id="'+id+'">Lost</button> <button class="btn sm" data-act="push" data-id="'+id+'">Push</button> '
+    +(m.status!=="pending"?'<button class="btn sm" data-act="pending" data-id="'+id+'">Undo</button> ':"")
+    +'<button class="btn sm" data-act="del" data-id="'+id+'">Delete</button></td></tr>'}).join("");
+}
+
+function renderHist(){
+  var tb=$("histTbl").querySelector("tbody");
+  var days=Object.keys(LEDGER.days||{}).sort().reverse();
+  if(!days.length){tb.innerHTML='<tr><td colspan="12" class="empty">No auto history yet.</td></tr>';return}
+  var rows=[];
+  days.forEach(function(d){var D=LEDGER.days[d];var dp=0,done=true;D.bets.forEach(function(b){if(b.status==="pending")done=false;else dp+=Number(b.pnl)||0});
+    D.bets.forEach(function(b,i){rows.push('<tr>'+(i===0?'<td rowspan="'+D.bets.length+'">'+dstr(d)+'</td><td rowspan="'+D.bets.length+'">'+esc(D.locked_at)+'</td>':"")+'<td class="num">'+b.rank+'</td><td>'+esc(b.player)+'</td><td>'+esc(b.side)+' '+esc(b.line)+' '+esc(b.stat)+'</td><td class="num">'+oddsTxt(b.odds)+'</td><td class="num">'+esc(b.grade10)+'</td><td class="num">'+money(b.stake)+'</td><td class="num">'+(b.actual==null?"—":esc(b.actual))+'</td><td>'+resPill(b.status)+'</td><td class="num '+cls(b.pnl)+'">'+(b.pnl==null?"—":signed(b.pnl))+'</td>'+(i===0?'<td rowspan="'+D.bets.length+'" class="num '+cls(dp)+'">'+(done?signed(dp):"pending")+'</td>':"")+'</tr>')})});
+  tb.innerHTML=rows.join("");
+}
+
+function curvePoints(){
+  var ev=[];
+  autoBets().forEach(function(b){if(b.status!=="pending")ev.push({t:(b.settled_at||b.date),k:b.date,p:Number(b.pnl)||0,label:b.player})});
+  MANUAL.forEach(function(m){var p=manualPnl(m);if(p!==null)ev.push({t:m.settledAt||m.created||0,k:m.date,p:p,label:m.pick,manual:true})});
+  ev.sort(function(a,b){var x=String(a.k).replace(/-/g,""),y=String(b.k).replace(/-/g,"");if(x!==y)return x<y?-1:1;return (typeof a.t==="number"?a.t:0)-(typeof b.t==="number"?b.t:0)});
+  var bal=START,pts=[{bal:START,label:"Start"}];
+  ev.forEach(function(e){bal=r2(bal+e.p);pts.push({bal:bal,label:e.label+(e.manual?" (manual)":"")})});
+  return pts;
+}
+function drawChart(){
+  var c=$("chart"),dpr=window.devicePixelRatio||1,W=c.clientWidth,H=220;
+  c.width=W*dpr;c.height=H*dpr;var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  var pts=curvePoints(),L=58,R=12,T=14,B=26;
+  var vals=pts.map(function(p){return p.bal}).concat([START]);
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);var pad=Math.max(20,(mx-mn)*0.15);mn-=pad;mx+=pad;
+  var X=function(i){return L+(pts.length<2?(W-L-R)/2:i*(W-L-R)/(pts.length-1))};
+  var Y=function(v){return T+(mx-v)*(H-T-B)/(mx-mn)};
+  x.strokeStyle="rgba(255,255,255,.07)";x.fillStyle="#8da398";x.font="11px system-ui";x.textAlign="right";
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();x.fillText("$"+Math.round(v),L-6,y+4)}
+  x.setLineDash([4,4]);x.strokeStyle="rgba(232,179,61,.6)";x.beginPath();x.moveTo(L,Y(START));x.lineTo(W-R,Y(START));x.stroke();x.setLineDash([]);
+  x.strokeStyle="#36d68c";x.lineWidth=2.2;x.beginPath();pts.forEach(function(p,i){i?x.lineTo(X(i),Y(p.bal)):x.moveTo(X(i),Y(p.bal))});x.stroke();
+  x.fillStyle="#36d68c";pts.forEach(function(p,i){x.beginPath();x.arc(X(i),Y(p.bal),3,0,7);x.fill()});
+  if(pts.length===1){x.fillStyle="#8da398";x.textAlign="center";x.fillText("Chart fills in as bets settle",W/2,H/2-10)}
+}
+
+function render(){renderKpis();renderToday();renderManual();renderHist();drawChart()}
+function msg(t,err){var m=$("mmsg");m.textContent=t;m.className="msg"+(err?" err":"")}
+
+// quick-pick
+var QP={};
+function loadQP(){
+  var tmr=(function(){var d=new Date(Date.UTC(+TODAY.slice(0,4),+TODAY.slice(4,6)-1,+TODAY.slice(6,8)+1));return d.toISOString().slice(0,10).replace(/-/g,"")})();
+  Promise.all([TODAY,tmr].map(function(d){return fetch("legs_"+d+".json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})})).then(function(res){
+    var sel=$("qp"),html='<option value="">— choose a graded leg —</option>';
+    res.forEach(function(q){if(!q||!q.legs)return;QP[q.date]=q.legs;html+='<optgroup label="'+dstr(q.date)+' board (graded '+esc(q.board_generated||"")+')">';
+      q.legs.forEach(function(l,i){html+='<option value="'+q.date+'|'+i+'">'+l.pos+'. '+esc(l.player)+' '+esc(l.side)+' '+esc(l.line)+' '+esc(l.stat)+' ('+oddsTxt(l.odds)+') · '+esc(l.grade10)+'/10 · '+esc(l.matchup||"")+'</option>'});html+='</optgroup>'});
+    sel.innerHTML=html;
+  });
+}
+$("qp").addEventListener("change",function(){var v=this.value;if(!v)return;var a=v.split("|");var l=(QP[a[0]]||[])[+a[1]];if(!l)return;
+  $("mPick").value=l.player+" "+l.side+" "+l.line+" "+l.stat;
+  if(l.odds!=null)$("mOdds").value=oddsTxt(l.odds);
+  $("mGame").value=(l.matchup||"")+(l.game_time?" "+l.game_time:"")+" · "+dstr(a[0]);
+  $("mDate").value=dstr(a[0]);
+});
+
+function parseOdds(s){s=String(s||"").trim().replace(/\u2212|\u2013/g,"-");if(!/^[+-]?\d+$/.test(s))return null;var o=parseInt(s,10);if(Math.abs(o)<100)return null;return o}
+$("mform").addEventListener("submit",function(e){e.preventDefault();
+  var pick=$("mPick").value.trim(),odds=parseOdds($("mOdds").value),stake=parseFloat($("mStake").value);
+  if(!pick){msg("Enter a pick.",true);return}
+  if(odds===null){msg("Enter American odds like -115 or +130.",true);return}
+  if(!(stake>0)){msg("Enter a stake above $0.",true);return}
+  var s=compute();
+  var date=$("mDate").value||dstr(TODAY);
+  MANUAL.push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pick:pick,note:$("mGame").value.trim(),odds:odds,stake:r2(stake),date:date,status:"pending",created:Date.now()});
+  saveManual(MANUAL);render();
+  msg("Added: "+pick+" "+oddsTxt(odds)+" for "+money(stake)+"."+(stake>s.balance?" Note: stake is more than your available balance.":""));
+  $("mPick").value="";$("mGame").value="";$("mOdds").value="";$("qp").value="";
+});
+$("manTbl").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+  if(act==="del"){if(!confirm("Delete this manual bet?"))return;MANUAL=MANUAL.filter(function(m){return m.id!==id})}
+  else{MANUAL.forEach(function(m){if(m.id===id){m.status=act;m.settledAt=act==="pending"?null:Date.now()}})}
+  saveManual(MANUAL);render();msg("Manual bets updated.");
+});
+$("expBtn").addEventListener("click",function(){var blob=new Blob([JSON.stringify({type:"jrpicks_paperbook_manual",version:1,exported:new Date().toISOString(),bets:MANUAL},null,1)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jrpicks_paperbook_manual_"+TODAY+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);msg("Exported "+MANUAL.length+" manual bet(s).")});
+$("impBtn").addEventListener("click",function(){$("impFile").click()});
+$("impFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var j=JSON.parse(rd.result);var arr=Array.isArray(j)?j:(j&&Array.isArray(j.bets)?j.bets:null);if(!arr)throw new Error("bad");
+    var ok=arr.filter(function(m){return m&&m.id&&m.pick&&typeof m.odds==="number"&&Number(m.stake)>0});
+    var ids={};MANUAL.forEach(function(m){ids[m.id]=1});var added=0;ok.forEach(function(m){if(!ids[m.id]){m.status=m.status||"pending";MANUAL.push(m);added++}});
+    saveManual(MANUAL);render();msg("Imported "+added+" new manual bet(s) ("+(ok.length-added)+" already present).");
+  }catch(e){msg("Import failed: not a Paper Book manual-bets JSON file.",true)}};
+  rd.readAsText(f);this.value=""});
+window.addEventListener("resize",drawChart);
+window.addEventListener("storage",function(e){if(e.key===KEY){MANUAL=loadManual();render()}});
+$("mDate").value=dstr(TODAY);
+render();loadQP();
+window.__paperbook={compute:compute,getManual:function(){return MANUAL}};
+})();
+</script>
+</body>
+</html>

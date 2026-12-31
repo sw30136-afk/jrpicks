@@ -1,0 +1,24 @@
+Audio track bundled as calm-chinese.mp3
+
+Title: Guzheng City
+Composer: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Guzheng%20City.mp3
+Catalog: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100001
+ISRC: USUAN2100001
+Duration: 1:54
+Instruments: Guzheng, Percussion (Dhol)
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+Incompetech licenses: https://incompetech.com/music/royalty-free/licenses/
+
+Verified 2026-11-23 against the official Incompetech catalog (pieces.json) and license page.
+The official MP3 was downloaded unchanged from incompetech.com (256 kb/s stereo, 1:54).
+
+CC BY 4.0 allows copying, redistribution, and commercial use, including bundling
+in this dashboard package, provided attribution is given and the license is indicated.
+It does not permit implying endorsement by the licensor.
+
+Required attribution:
+  Music: "Guzheng City" by Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0
+  https://creativecommons.org/licenses/by/4.0/
