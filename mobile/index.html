@@ -70,6 +70,24 @@ body{background:radial-gradient(circle at 30% 0,#102c3d,transparent 550px),#080e
 .spark{background:#ffffff06;border:1px solid #ffffff19;border-radius:15px;padding:12px 10px 27px;font-size:12px;color:#c1cfe0}.graph{margin:27px 31px 0 0;height:65px;display:flex;position:relative}.graph>div{display:flex;align-items:end;justify-content:center;flex:1;position:relative}.graph b{width:55%;border-radius:9px;position:relative;min-height:2px}.graph span,.graph small{position:absolute;left:50%;transform:translateX(-50%)}.graph span{top:-16px;color:#fff;font-size:11px}.graph small{bottom:-22px;font-size:9px}.graph i{position:absolute;left:0;width:100%;border-top:1px dashed #cde4f790}.graph em{position:absolute;left:100%;top:-9px;font-style:normal;font-size:10px;background:#0b1422;padding:3px;border-radius:5px}.details{margin-top:auto}.details a{font-size:11px;color:#acc4d4}.details button,.modes [aria-pressed=true]{background:linear-gradient(120deg,#4bcaff,#3ee3df);color:#001d29;font-size:13px;font-weight:750;padding:9px 12px}.modes{justify-content:start;margin-top:10px}.modes button{font-size:13px}.compact .pick{gap:7px;padding:12px}.compact .identity img{width:32px;height:32px}.compact .identity strong{font-size:16px}.compact .details,.compact .facts{display:none}
 @media(max-width:700px){main{padding:10px}.brand{font-size:16px}.brand span{font-size:14px}.search input{font-size:16px;padding:7px}header{padding:10px}.banner{font-size:11px}nav{margin:4px 0 12px}nav button{font-size:13px;padding:8px 4px}.games{display:flex;overflow:auto;gap:9px;margin:8px 0 15px;scroll-snap-type:x proximity}.match{flex:0 0 158px;scroll-snap-align:start}.match span{margin-bottom:3px}.match strong{line-height:26px}.filters{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:7px;margin:9px 0;padding:0 0 7px}.filters label{flex:0 0 auto;font-size:11px}.filters select{width:auto;font-size:13px}.pick{padding:13px}.context{font-size:10px}.identity strong{font-size:17px}.cards{gap:10px}.card-head h2{font-size:22px}.modes{margin:4px 0}h1{font-size:23px}.note{font-size:12px}.filters:has(#hitFloor){display:grid;grid-template-columns:1fr 1fr}.filters:has(#hitFloor) select{width:100%;padding:7px}.filters:has(#hitFloor) label{min-width:0}.filters:has(#hitFloor) label:has(#showPass),.filters:has(#hitFloor) label:has(#minMeetings){display:grid}.filters:has(#hitFloor) label:has(#market){grid-column:span 2}}
 
+.runPair{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.runChart{background:#ffffff06;border:1px solid #ffffff19;border-radius:15px;padding:11px 10px 48px;font-size:12px;color:#c1cfe0;min-width:0}
+.runHead,.runMeta{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.runHead b{color:#eff6ff}.runHead span,.runBars strong{color:#63dcff}
+.runMeta{font-size:11px;color:#9ce6fa;margin-top:4px}.runMeta small{font-size:10px;margin:0;color:#9aaec6}
+.runBars{margin:26px 29px 0 0;height:62px;display:flex;position:relative}
+.runBars a{display:flex;align-items:end;justify-content:center;flex:1;position:relative;text-decoration:none;min-width:0}
+.runBars a:hover{background:#ffffff12}
+.runBars b{width:54%;max-width:28px;border-radius:5px;position:relative;min-height:2px}
+.runBars span,.runBars small,.runBars strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:14px}
+.runBars span{top:-16px;color:white;font-size:11px;text-shadow:0 1px 3px #06101c}
+.runBars small{bottom:-18px;font-size:9px;margin:0;color:#aebed1}
+.runBars strong{bottom:-34px;font-size:11px}
+.runBars i{position:absolute;left:0;width:100%;border-top:1px dashed #cde4f790;pointer-events:none}
+.runBars em{position:absolute;left:100%;top:-9px;font-style:normal;font-size:10px;background:#0b1422;padding:3px;border-radius:5px}
+.meetChart .runBars{height:46px}.meetChart .runBars small{font-size:10px}
+@media(min-width:820px){.pane>.runPair{grid-template-columns:1.7fr 1fr}.pane .runBars{height:100px}}
+@media(max-width:360px){.runChart{padding-inline:5px}.runBars small{font-size:8px}.runBars strong{font-size:10px}}
 .jump{display:block;background:#102937;color:#69efd5;border:1px solid #22545a;margin-bottom:18px;font-weight:700;white-space:normal}.winTabs,.winGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.winTabs button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;background:#111f2f;color:#c8d6e7;font-weight:650}.winTabs b{font-size:20px}.winTabs [aria-pressed=true]{background:#61e9d2;color:#04252b}.winGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));align-items:start}.ticket{border-radius:16px;border:1px solid #26394e;background:#101d2c;overflow:hidden}.tHead,.leg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px}.tHead{background:linear-gradient(115deg,#123536,#112736);font-weight:700;color:#9ae6da;font-size:12px}.tHead strong{font-size:24px;color:#55f4be}.leg{border-top:1px dashed #304357;line-height:1.6;font-size:14px}.leg b{font-size:16px}.leg small{font-size:11px;color:#9fbbd3}.leg a{font-size:18px;color:#50efbc;white-space:nowrap;text-align:right;font-weight:800}.leg a small{display:block}.ticket,.winTabs{font-variant-numeric:tabular-nums}#nav [data-view=recap]{color:#62eacf}#nav [data-view=recap][aria-current=page]{color:#041f26;background:#62eacf}@media(max-width:760px){.winTabs{grid-template-columns:1fr 1fr;gap:7px}.jump{font-size:12px}}
 </style></head>
 <body><header><div class="brand"><span>JR</span> JrPickz</div><div class="search"><label class="sr" for="query">Search player or matchup</label><input type="search" id="query" placeholder="Search players…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"><kbd>/</kbd><div id="suggest" role="listbox" hidden></div></div></header>
@@ -276,12 +294,23 @@ function references(){
 
 
 let compact=false;
-function trendCard(q){
- const games=D.logs[q.pid].ssn.slice(0,10).reverse(),max=Math.max(1,q.l,...games.map(x=>gameStat(x,q.s)));
- return '<div class="spark"><div><b>Last '+games.length+' · '+q.s+'</b><span>'+hitTxt(getHits(q,"l10"))+' '+q.side+'</span></div><div class="graph"><i style="bottom:'+q.l/max*100+'%"><em>'+q.l+'</em></i>'+games.map(x=>{
- const v=gameStat(x,q.s),hit=q.side==="over"?v>q.l:v<q.l;
- return '<div title="'+x.d+' · '+x.o+' · '+v+'"><b style="height:'+Math.max(3,v/max*100)+'%;background:'+(hit?'#39dcad':'#ff5184')+'"><span>'+v+'</span></b><small>'+x.o+'</small></div>'
- }).join("")+'</div></div>'
+function trendCard(q,line=q.l,side=q.side){
+ const data=D.logs[q.pid];
+ const panel=(rows,opp)=>{
+  if(!rows.length)return "";
+  const games=rows.slice().reverse(), max=Math.max(1,line,...games.map(x=>gameStat(x,q.s)));
+  const mins=games.map(x=>x.m).filter(Number.isFinite);
+  const title='Last '+games.length+(opp?' vs '+q.o:'')+' · '+q.s;
+  return '<section class="runChart '+(opp?'meetChart':'recentChart')+'"><div class="runHead"><b>'+title+'</b><span>'+hitTxt(historical(games,q.s,line,side))+' '+side+'</span></div>'+
+  '<div class="runMeta">'+(mins.length?mean(mins).toFixed(1)+' min avg':'Minutes unavailable')+' <small>Oldest → newest</small></div>'+
+  '<div class="runBars"><i style="bottom:'+line/max*100+'%"><em>'+line+'</em></i>'+games.map(x=>{
+   const v=gameStat(x,q.s),hit=side==="over"?v>line:v<line, min=Number.isFinite(x.m)?x.m+'m':'—';
+   const label=x.d+' · '+(x.ha?'vs ':'@ ')+x.o+' · '+v+' '+q.s+' · '+min;
+   const stamp=opp?Number(x.d.slice(5,7))+'/'+Number(x.d.slice(8))+'/'+x.d.slice(2,4) :x.o;
+   return '<a aria-label="'+label+'" title="'+label+'" href="https://www.espn.com/nba/boxscore/_/gameId/'+x.gid+'" target="_blank" rel="noopener"><b style="height:'+Math.max(3,v/max*100)+'%;background:'+(v===line?'#ffc969':hit?'#39dcad':'#ff5184')+'"><span>'+v+'</span></b><small>'+stamp+'</small><strong>'+min+'</strong></a>'
+  }).join("")+'</div></section>'
+ };
+ return '<div class="runPair">'+panel(data.ssn.slice(0,10),false)+panel((data.vs||[]).slice(0,5),true)+'</div>'
 }
 function pickCards(rows){
  return '<div class="cards '+(compact?'compact':'')+'">'+rows.map(q=>{
@@ -301,6 +330,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-style]');
  if(b){compact=b.dataset.style==='compact';render()}
 });
+
 
 let winTab="parlays",winOrder="high",lateMode="all",winLimit=24;
 function recap(){
@@ -376,14 +406,6 @@ function filt(sortOpts,extra=""){
    select("market","Market",[["any","All markets"],...markets.map(x=>[x,unit[x]])],market)+
    select("book","Book",[["any","All books"],...[...new Set(D.quotes.map(x=>x.b))].sort().map(x=>[x,x])],book)+select("sort","Sort",sortOpts,known)+extra+'</div>';
 }
-function chart(q,p){
- const g=gameLogs(p).l5;if(!g.some(x=>gameStat(x,q.s)!==null))return '<p>No individual game-by-game values in the supplied snapshot. A published L10 summary is shown where present; it is not used to invent a last-five chart.</p>';
- const m=Math.max(1,lab,...g.map(x=>gameStat(x,q.s)||0));
- return '<div class="bars" aria-label="Last five actual results, newest first">'+g.map(x=>{
-  const v=gameStat(x,q.s),state=v===null?"":v===lab?"push":(labSide==="over"?v>lab:v<lab)?"hit":"";
-  return '<div class="bar"><b class="'+state+'" style="--h:'+Math.max(20,Math.round(60*(v||0)/m))+'px">'+esc(v??"Not recorded")+'</b><div>'+esc(x.o||"Unknown opponent")+'<br>'+esc(x.m==null?"":x.m+" min")+'</div></div>';
- }).join("")+'</div>';
-}
 function player(){
  const q=active,p=apt(),h=gameLogs(p),ps=modelSide(p,lab,labSide),confirmed=groups.get(key(q)).find(x=>x.l===lab&&x.side===labSide),mismatch=!confirmed;
  const r=confirmed?valueOf(confirmed,p):null;
@@ -398,7 +420,7 @@ function player(){
  select("labside","Side",[["over","Over"],["under","Under"]],labSide)+'</div></section>'+
  '<div class="stats">'+box("Approx. hit chance",pct(ps.p)+(ps.push>.001?" · push "+pct(ps.push):""))+(mismatch?box("Mode","What-if calculator"):box("Posted price at this book",odds(confirmed.price)+" · "+confirmed.b)+box("Projection",fmt(p.mu)+" "+q.s))+'</div>'+
  '<p class="note">'+(mismatch?"Unpriced simulation only.":ref(confirmed.source,"Price source")+" · "+esc(confirmed.asof))+" · "+ref("https://www.espn.com/nba/schedule/_/date/20270101","ESPN")+" · "+buttons("All projections",'data-profile="'+D.roster.find(x=>x.pid===q.pid).id+'"')+" · "+muse(q.n)+'</p>'+
- '<h3>Last 5 actual games</h3>'+chart(q,p)+
+ trendCard(q,lab,labSide)+
  '<div class="stats">'+[["Last 5","l5"],["Last 10","l10"],["Home","home"],["Away","away"],["Versus opponent · "+q.o,"opp"]].map(([l,k])=>box(l,hitTxt(getHits(q,k,lab,labSide)))).join("")+'</div>'+
  meetingTable(q,h.opp)+
  defensePanel(q,p,confirmed)+'</article>'+
