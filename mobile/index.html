@@ -120,6 +120,67 @@ body:has(.jrSearch) #returnPicks{display:block;margin:0 auto 10px}
 @media(min-width:680px){.jrSearch .form5{display:grid;grid-template-columns:1fr 1fr;gap:9px}.jrSearch .form5 .ch .c,.jrSearch .form5 .ch .t{font-size:11px}}
 @media(max-width:420px){.jrSearch .statSwitch .pill{font-size:12px;padding:6px 9px}.jrSearch .hitRate{font-size:14px}}
 @media(max-width:340px){.runHead{font-size:10.5px}}
+body:has(.jrSearch) main{padding-top:0}
+body:has(.jrSearch) header{padding-block:5px}
+body:has(.jrSearch) #status,body:has(.jrSearch) #nav{display:none}
+body:has(.jrSearch) #returnPicks{margin:0 auto;max-width:696px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3px 4px;min-height:32px;background:none;border:0;color:#cec6ff;font-size:12px}
+body:has(.jrSearch) #returnPicks:after{content:"Jan 1 · 6:44 PM ET snapshot";color:#9ea2bd;font-size:11px}
+.jrSearch .card{padding:12px;border-radius:18px}
+.jrSearch .hero{align-items:center;gap:6px}
+.jrSearch .pname{font-size:22px;line-height:1.12}
+.jrSearch .psub{font-size:12px;margin-top:2px}
+.jrSearch .big{gap:6px;margin-top:5px;align-items:center}
+.jrSearch .big b{font-size:30px}
+.jrSearch .big .st{font-size:18px}
+.jrSearch .big .odds{font-size:12px;padding:2px 7px}
+.jrSearch .kind{font-size:11px;margin-top:3px}
+.jrSearch .hr{display:grid;width:auto;grid-template-columns:65px 78px;justify-items:center;gap:2px}
+.jrSearch .ring{grid-row:1/4;width:62px;height:62px;padding:2px}
+.jrSearch .prob{font-size:25px;margin:0}
+.jrSearch .plab{font-size:10px;margin:0}
+.jrSearch .grade{font-size:12px;margin:0;padding:0 7px}
+.jrSearch .rowlab{position:absolute;clip-path:inset(100%)}
+.jrSearch .pills{flex-wrap:nowrap;overflow-x:auto;gap:5px;margin-top:6px;padding:2px 0}
+.jrSearch .pill,.jrSearch .statSwitch .pill{min-height:32px;min-width:0;font-size:12px;padding:4px 9px}
+.jrSearch .lineSwitch .pill{flex-direction:row;gap:6px}
+.jrSearch .form5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jrSearch .form5 .chart:only-child{grid-column:1/-1}
+.jrSearch .chart{min-width:0;padding:8px;margin-top:8px;border-radius:13px}
+.jrSearch .form5 .bars,.jrSearch .bars{height:139px;margin-top:2px;gap:4px}
+.jrSearch .bb{max-width:32px}
+.jrSearch .bv{margin-bottom:2px}
+.jrSearch .bl{margin-top:3px}
+.jrSearch .minsavg{margin-top:4px}
+.jrSearch .form5 .lineInfo{display:none}
+.jrSearch .ch .t,.jrSearch .form5 .ch .t,.jrSearch .form5 .ch .c{font-size:12px}
+.jrSearch .strip{margin-top:8px}
+@media(max-width:540px){
+.jrSearch .card{padding:9px}
+.jrSearch .hr{grid-template-columns:66px;gap:1px}
+.jrSearch .ring{width:46px;height:46px;grid-row:auto}
+.jrSearch .prob{font-size:21px}
+.jrSearch .plab{font-size:9px}
+.jrSearch .grade{position:absolute;right:0;top:0;background:#191734}
+.jrSearch .pname{font-size:19px}
+.jrSearch .big b{font-size:25px}
+.jrSearch .big .st{font-size:15px}
+.jrSearch .big .odds{font-size:11px}
+.jrSearch .form5{gap:5px}
+.jrSearch .chart{padding:7px 4px}
+.jrSearch .bars,.jrSearch .form5 .bars{gap:2px;height:130px}
+.jrSearch .form5 .ch .t,.jrSearch .form5 .ch .c{font-size:10px}
+.jrSearch .ch{gap:2px}
+.jrSearch .hitRate{font-size:13px;margin-left:1px}
+.jrSearch .bl,.jrSearch .form5 .bl{font-size:9px;white-space:nowrap}
+.jrSearch .venue,.jrSearch .year{display:none}
+.jrSearch .bl small{font-size:8px}
+.jrSearch .minsavg{font-size:10px}
+.jrSearch .bb{max-width:21px}
+.jrSearch .statSwitch .pill{padding:5px 10px}
+}
+@media(max-width:355px){.jrSearch .form5 .ch .t{font-size:9px}.jrSearch .form5 .hitRate{font-size:11px}.jrSearch .form5 .chart{padding-inline:2px}}
+.jrSearch .statSwitch{flex-wrap:wrap}
+@media(max-width:540px){.jrSearch .statSwitch .pill{padding:4px 7px;min-height:30px}}
 </style></head>
 <body><header><div class="brand"><span>JR</span> JrPickz</div><div class="search"><label class="sr" for="query">Search player or matchup</label><input type="search" id="query" placeholder="Search players…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"><kbd>/</kbd><div id="suggest" role="listbox" hidden></div></div></header>
 <main><div class="banner" id="status">Loading dated local odds snapshot…</div><nav id="nav" aria-label="Views"><button data-view="slate">Today</button><button data-view="recap">Yesterday’s hits</button><button data-view="player">Player Lab</button><button data-view="board">Player Board</button><button data-view="threes">3PM Ladder</button><button data-view="lotto">Lotto +150</button><button data-view="special">Specials</button><button data-view="roster">All Players</button><button data-view="references">Unpriced Lines</button><button data-view="sources">Sources</button></nav><div id="app"></div><noscript>Open this file in Edge or Chrome with JavaScript enabled. A file preview will not run it.</noscript></main>
@@ -391,11 +452,11 @@ function searchCard(x,log,stat,selectedQuote,available,marketsHere){
   if(!g.length)return '';
   const max=Math.max(1,...g.map(a=>gameStat(a,stat)));
   const hits=priced?historical(g,stat,line,side).hits:0;
-  return '<div class="chart"><div class="ch"><div class="t">'+label+'</div><div class="c">'+(priced?(side==='over'?'Over ':'Under ')+line+' '+stat+' · '+hits+'/'+g.length+' <b class="hitRate">'+Math.round(100*hits/g.length)+'%</b>':stat+' · '+g.length+' games')+'</div></div><div class="bars">'+g.slice().reverse().map(a=>{
+  return '<div class="chart"><div class="ch"><div class="t">'+label+'</div><div class="c">'+(priced?'<span class="lineInfo">'+(side==='over'?'Over ':'Under ')+line+' '+stat+' · </span>'+hits+'/'+g.length+' <b class="hitRate">'+Math.round(100*hits/g.length)+'%</b>':stat+' · '+g.length+' games')+'</div></div><div class="bars">'+g.slice().reverse().map(a=>{
    const v=gameStat(a,stat),state=!priced?'neutral':v===line?'push':(side==='over'?v>line:v<line)?'hit':'miss';
-   const date=Number(a.d.slice(5,7))+'/'+Number(a.d.slice(8))+(g===meet?'/'+a.d.slice(2,4):'');
+   const date=Number(a.d.slice(5,7))+'/'+Number(a.d.slice(8))+(g===meet?'<span class="year">/'+a.d.slice(2,4)+'</span>':'');
    const info=a.d+' · '+a.o+' · '+v+' '+stat+' · '+a.m+' min';
-   return '<a class="bc" href="https://www.espn.com/nba/boxscore/_/gameId/'+a.gid+'" target="_blank" rel="noopener" title="'+info+'" aria-label="'+info+'"><div class="bv">'+v+'</div><div class="bb '+state+'" style="height:'+Math.max(2,v/max*65)+'%"></div><div class="bl">'+(a.ha?'vs ':'@ ')+a.o+'<small>'+date+'</small><strong>'+a.m+'m</strong></div></a>'
+   return '<a class="bc" href="https://www.espn.com/nba/boxscore/_/gameId/'+a.gid+'" target="_blank" rel="noopener" title="'+info+'" aria-label="'+info+'"><div class="bv">'+v+'</div><div class="bb '+state+'" style="height:'+Math.max(2,v/max*65)+'%"></div><div class="bl">'+'<span class="venue">'+(a.ha?'vs ':'@ ')+'</span>'+a.o+'<small>'+date+'</small><strong>'+a.m+'m</strong></div></a>'
   }).join('')+'</div><div class="minsavg">'+mean(g.map(a=>a.m)).toFixed(1)+' min avg</div></div>'
  }
  const lines=available.map((a,i)=>{
@@ -404,15 +465,15 @@ function searchCard(x,log,stat,selectedQuote,available,marketsHere){
  }).join('');
  return '<div class="jrSearch"><div class="card"><div class="hero"><div class="hl"><h1 class="pname">'+esc(x.n)+'</h1><div class="psub">'+team+' · '+pos+' · '+(game.home===team?'vs ':'@ ')+opp+(log?.status?' <span class="inj warn">'+esc(log.status)+'</span>':'')+'</div>'+
  '<div class="big"><b>'+(priced?(side==='under'?'U ':'O ')+line:'—')+'</b><span class="st">'+stat+'</span><span class="odds">'+(selectedQuote?odds(selectedQuote.price)+' '+esc(selectedQuote.b):priced?'What-if':'No posted price')+'</span></div>'+
- '<div class="kind">'+(priced?'O/U '+line+' '+side+' · ':'')+'Fri Jan 1, '+game.time+'</div></div>'+
+ '<div class="kind">Fri Jan 1, '+game.time+'</div></div>'+
  '<div class="hr"><div class="ring"><div class="in"><img src="'+esc(pic)+'" alt="'+esc(x.n)+'" class="'+(D.faces[x.n]?'':'logo')+'" onerror="this.onerror=null;this.className=\'logo\';this.src=\''+D.teams[team].logo+'\'"></div></div>'+
  (selectedQuote?'<div class="prob">'+Math.round(selectedQuote.chance*100)+'%</div><div class="plab">JrPickz chance</div><span class="grade g'+grade+'">'+grade+'</span>':'')+'</div></div>'+
  (priced?'<div class="rowlab">All '+esc(statLabel)+' props · '+available.length+' posted</div><div class="pills lineSwitch">' +lines+'</div>':'')+
  '<div class="rowlab">Switch prop</div><div class="pills statSwitch">'+marketsHere.map(k=>'<button class="pill '+(stat===k?'on':'')+'" aria-pressed="'+(stat===k)+'" '+(priced?'data-pmarket':'data-unstat')+'="'+k+'">'+k+'</button>').join('')+'</div>'+
+ '<div class="form5">'+plot(last.slice(0,5),'L'+Math.min(last.length,5))+plot(meet,'L'+meet.length+' VS '+opp)+'</div>'+ (last.length>5?plot(last,'L'+last.length):'')+
  '<div class="strip">'+tile(season,'Season avg')+tile(last,'L10 avg')+tile(last.slice(0,5),'L5 avg')+tile(meet,'vs '+opp+' avg'+(meet.length?' (L'+meet.length+')':''))+
  '<div class="st1 opp '+(!rank?'':rank>=21?'soft':rank<=10?'tough':'mid')+'"><b>'+(rank?'#'+rank:'—')+'</b><span>'+opp+' opp rank vs '+pos+' '+stat+' · '+(rank?fmt(dv.pg)+' allowed/G · '+(rank>=21?'Soft':rank<=10?'Tough':'Average'):'No sample')+'</span></div></div>'+
  '<div class="ranknote">Opp rank: #1 = fewest allowed · #30 = most allowed. 2026–27 per game vs '+pos+'.</div>'+
- '<div class="form5">'+plot(last.slice(0,5),'L'+Math.min(last.length,5))+plot(meet,'L'+meet.length+' VS '+opp)+'</div>'+ (last.length>5?plot(last,'L'+last.length):'')+
  (log?'<div class="ranknote">'+(log.status==='Out'?'Out':'Projected minutes · '+fmt(log.pm))+(log.models?.[stat]?' &nbsp; / &nbsp; Projection · '+fmt(log.models[stat].mu)+' '+stat:'')+'</div>':'')+'</div></div>'
 }
 let unStat='PTS';
